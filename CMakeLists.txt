@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(calculator_mobile_UAS_CPAD VERSION 0.1 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Quick)
+
+qt_standard_project_setup(REQUIRES 6.8)
+
+qt_add_executable(appcalculator_mobile_UAS_CPAD
+    main.cpp
+)
+
+qt_add_qml_module(appcalculator_mobile_UAS_CPAD
+    URI calculator_mobile_UAS_CPAD
+    QML_FILES
+        Main.qml
+)
+
+# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
+# If you are developing for iOS or macOS you should consider setting an
+# explicit, fixed bundle identifier manually though.
+set_target_properties(appcalculator_mobile_UAS_CPAD PROPERTIES
+#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appcalculator_mobile_UAS_CPAD
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+
+target_link_libraries(appcalculator_mobile_UAS_CPAD
+    PRIVATE Qt6::Quick
+)
+
+include(GNUInstallDirs)
+install(TARGETS appcalculator_mobile_UAS_CPAD
+    BUNDLE DESTINATION .
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
